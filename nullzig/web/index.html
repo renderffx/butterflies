@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; worker-src 'self' blob:; img-src 'self' data:; font-src 'self';"
+    />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-Frame-Options" content="DENY" />
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+    <meta
+      name="permissions-policy"
+      content="camera=(), microphone=(), geolocation=(), payment=()"
+    />
+    <meta
+      name="description"
+      content="NullZig - GPU-accelerated reactive UI framework powered by Zig, WebAssembly, and WebGPU. Zero-allocation core, SIMD math, lock-free data structures."
+    />
+    <meta name="theme-color" content="#0f1117" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="application-name" content="NullZig" />
+    <meta property="og:title" content="NullZig - GPU Framework" />
+    <meta
+      property="og:description"
+      content="HPC Reactive UI Framework - 22 Modules, Zero-Alloc Core, SIMD, Lock-Free, WebGPU"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="NullZig - GPU Framework" />
+    <meta
+      name="twitter:description"
+      content="HPC Reactive UI Framework - 22 Modules, Zero-Alloc Core, SIMD, Lock-Free, WebGPU"
+    />
+    <title>NullZig - GPU Framework</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: #0f1117;
+        color: #e0e0e0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+        overflow: hidden;
+        height: 100vh;
+        width: 100vw;
+      }
+      #canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        outline: none;
+      }
+      #canvas:focus {
+        outline: none;
+      }
+      #fps {
+        position: fixed;
+        top: 12px;
+        right: 16px;
+        font-size: 13px;
+        font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+        color: #00ff88;
+        background: rgba(0, 0, 0, 0.7);
+        padding: 6px 12px;
+        border-radius: 6px;
+        z-index: 1000;
+        letter-spacing: 0.5px;
+        pointer-events: none;
+        -webkit-font-smoothing: antialiased;
+      }
+      #log {
+        position: fixed;
+        bottom: 12px;
+        left: 16px;
+        font-size: 11px;
+        font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+        line-height: 1.5;
+        max-height: 200px;
+        overflow-y: auto;
+        z-index: 1000;
+        background: rgba(0, 0, 0, 0.6);
+        padding: 8px 12px;
+        border-radius: 6px;
+        white-space: pre-wrap;
+        word-break: break-all;
+        scrollbar-width: thin;
+        scrollbar-color: #333 transparent;
+      }
+      #log::-webkit-scrollbar {
+        width: 6px;
+      }
+      #log::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      #log::-webkit-scrollbar-thumb {
+        background: #333;
+        border-radius: 3px;
+      }
+      .pass {
+        color: #00ff88;
+      }
+      .fail {
+        color: #ff4444;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas
+      id="canvas"
+      tabindex="0"
+      role="application"
+      aria-label="NullZig GPU-accelerated UI framework canvas"
+    ></canvas>
+    <div id="fps" aria-live="polite">Initializing...</div>
+    <div id="log" role="log" aria-live="polite"></div>
+    <script src="framework.js"></script>
+  </body>
+</html>

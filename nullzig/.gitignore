@@ -1,0 +1,49 @@
+# Build artifacts
+zig-out/
+.zig-cache/
+zig-cache/
+build/
+
+# Compiled binaries
+*.exe
+*.pdb
+*.lib
+*.o
+*.obj
+*.a
+*.wasm
+
+# Stray build artifacts
+nul
+test_hint.zig
+C:usersjayadnullzigtest_hint.zig
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Test output
+test-results/
+playwright-report/
+coverage/
+
+# Editor
+.ruff_cache/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Service worker build artifacts
+web/sw.js.map
