@@ -93,8 +93,8 @@ async function getWasmPerformanceMetrics(page) {
     domNodes: map.JSDOMNodes || 0,
     layoutCount: map.LayoutCount || 0,
     layoutDuration: map.LayoutDuration || 0,
-    scriptDuration: map.ScriptDuration || 0;
-    taskDuration: map.TaskDuration || 0;
+    scriptDuration: map.ScriptDuration || 0,
+    taskDuration: map.TaskDuration || 0,
     gpuMemory: map.GPUmemory || 0,
   };
 }
