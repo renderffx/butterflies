@@ -49,20 +49,20 @@ The Zig core compiles to a ~2MB WASM binary (`ReleaseSmall`) and is driven by a 
 ### Prerequisites
 
 - [Zig 0.13.0](https://ziglang.org/download/)
-- [Node.js 18+](https://nodejs.org/) (for dev server and tests)
+- [Bun](https://bun.sh/) (runtime + package manager)
 - A browser with WebGPU support (Chrome 113+, Edge 113+)
 
 ### Build & Run
 
 ```bash
-# Install npm dependencies
-npm install
+# Install dependencies
+bun install
 
 # Build WASM binary (ReleaseSmall)
 zig build wasm-browser
 
 # Start dev server
-npm run dev
+bun run dev
 
 # Open http://localhost:8080
 ```
@@ -83,19 +83,23 @@ npm run dev
 | `zig build test-perf`               | ReleaseFast  | Run tests in ReleaseFast mode         |
 | `zig build bench`                   | ReleaseFast  | Run benchmark suite                   |
 
-### npm Scripts
+### Bun Scripts
 
 | Script                     | Description                                 |
 | -------------------------- | ------------------------------------------- |
-| `npm run dev`              | Start dev server on port 8080               |
-| `npm run build:prod`       | Build WASM + start production server        |
-| `npm run build:prod:check` | Build with WASM size budget enforcement     |
-| `npm run serve:prod`       | Serve production build on port 8443 (HTTPS) |
-| `npm run test:e2e`         | Run Playwright E2E tests                    |
-| `npm run test:e2e:ui`      | Run E2E tests with Playwright UI            |
-| `npm run lint`             | Run ESLint on browser code                  |
-| `npm run deploy:check`     | Pre-deploy validation (lint + build + E2E)  |
-| `npm run deploy:preview`   | Deploy preview (Vercel/Netlify)             |
+| `bun run dev`              | Start dev server on port 8080               |
+| `bun run build:prod`       | Build WASM + start production server        |
+| `bun run build:prod:check` | Build with WASM size budget enforcement     |
+| `bun run serve:prod`       | Serve production build on port 8443 (HTTPS) |
+| `bun run test:e2e`         | Run Playwright E2E tests                    |
+| `bun run test:edge`        | Run browser edge-case tests                 |
+| `bun run test:integration` | Run full architecture integration tests     |
+| `bun run lint`             | Run ESLint on browser code                  |
+| `bun run quality`          | Full quality gate (all checks)              |
+| `bun run qa`               | QA checklist validator                      |
+| `bun run metrics`          | Quality metrics dashboard                   |
+| `bun run deploy:check`     | Pre-deploy validation (quality gate)        |
+| `bun run deploy:preview`   | Deploy preview (Vercel/Netlify)             |
 
 ## Modules
 

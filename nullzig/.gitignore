@@ -18,9 +18,9 @@ nul
 test_hint.zig
 C:usersjayadnullzigtest_hint.zig
 
-# Node
+# Runtime
 node_modules/
-npm-debug.log*
+bun-debug.log*
 
 # Test output
 test-results/

@@ -20,13 +20,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-      - run: npm ci
-      - run: npx prettier --check web/
-      - run: npx eslint web/
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install
+      - run: bunx prettier --check web/
+      - run: bunx eslint web/
 
   zig-test:
     name: Zig Tests
@@ -45,6 +42,8 @@ jobs:
         run: zig build test
       - name: Run tests (ReleaseSafe)
         run: zig build test-safe
+      - name: Run tests (ReleaseFast)
+        run: zig build test-perf
 
   zig-build:
     name: Build (${{ matrix.name }})
@@ -111,19 +110,24 @@ jobs:
     needs: [wasm-build]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
+      - uses: oven-sh/setup-bun@v2
       - uses: actions/download-artifact@v4
         with:
           name: wasm-binary
           path: zig-out/wasm/
-      - run: npm ci
+      - run: bun install
       - name: Install Playwright browsers
-        run: npx playwright install chromium --with-deps
-      - name: Run E2E tests
-        run: npx playwright test
+        run: bunx playwright install chromium firefox webkit --with-deps
+      - name: Run E2E tests (Chromium)
+        run: bunx playwright test --project=chromium
+      - name: Run E2E tests (Firefox)
+        run: bunx playwright test --project=firefox
+      - name: Run E2E tests (WebKit)
+        run: bunx playwright test --project=webkit
+      - name: Run browser edge-case tests
+        run: bunx playwright test tests/browser/
+      - name: Run full architecture integration tests
+        run: bunx playwright test tests/integration/
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -131,9 +135,207 @@ jobs:
           path: playwright-report/
           retention-days: 3
 
+  cdp-test:
+    name: CDP Browser Tests
+    runs-on: ubuntu-latest
+    needs: [wasm-build]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/download-artifact@v4
+        with:
+          name: wasm-binary
+          path: zig-out/wasm/
+      - run: bun install
+      - name: Install Playwright browsers
+        run: bunx playwright install chromium --with-deps
+      - name: Run CDP browser tests
+        run: bunx playwright test tests/browser/cdp-browser.spec.js --project=chromium
+
+  security-test:
+    name: Security Tests
+    runs-on: ubuntu-latest
+    needs: [wasm-build]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/download-artifact@v4
+        with:
+          name: wasm-binary
+          path: zig-out/wasm/
+      - run: bun install
+      - name: Install Playwright browsers
+        run: bunx playwright install chromium --with-deps
+      - name: Run security tests
+        run: bunx playwright test tests/security/ --project=chromium
+
+  perf-test:
+    name: Performance Regression Tests
+    runs-on: ubuntu-latest
+    needs: [wasm-build]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/download-artifact@v4
+        with:
+          name: wasm-binary
+          path: zig-out/wasm/
+      - run: bun install
+      - name: Install Playwright browsers
+        run: bunx playwright install chromium --with-deps
+      - name: Run performance regression tests
+        run: bunx playwright test tests/performance/ --project=chromium
+
+  a11y-test:
+    name: Accessibility Tests
+    runs-on: ubuntu-latest
+    needs: [wasm-build]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/download-artifact@v4
+        with:
+          name: wasm-binary
+          path: zig-out/wasm/
+      - run: bun install
+      - name: Install Playwright browsers
+        run: bunx playwright install chromium --with-deps
+      - name: Run accessibility tests
+        run: bunx playwright test tests/accessibility/ --project=chromium
+
+  bdd-test:
+    name: BDD Step Definitions
+    runs-on: ubuntu-latest
+    needs: [wasm-build]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/download-artifact@v4
+        with:
+          name: wasm-binary
+          path: zig-out/wasm/
+      - run: bun install
+      - name: Install Playwright browsers
+        run: bunx playwright install chromium --with-deps
+      - name: Run BDD step definitions
+        run: bunx playwright test features/steps/ --project=chromium
+
+  coverage:
+    name: Coverage Analysis
+    runs-on: ubuntu-latest
+    needs: [zig-test]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install
+      - name: Run coverage analysis
+        run: bun scripts/coverage.js --threshold=80
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-report
+          path: test-results/coverage/
+          retention-days: 7
+
+  mutation-testing:
+    name: Mutation Testing
+    runs-on: ubuntu-latest
+    needs: [zig-test]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v1
+        with:
+          version: ${{ env.ZIG_VERSION }}
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install
+      - uses: actions/cache@v4
+        with:
+          path: .zig-cache
+          key: zig-${{ runner.os }}-${{ env.ZIG_VERSION }}-${{ hashFiles('src/**/*.zig') }}
+          restore-keys: zig-${{ runner.os }}-${{ env.ZIG_VERSION }}-
+      - name: Run mutation testing (full)
+        run: bun scripts/mutation-test.js --max=100
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mutation-report
+          path: test-results/mutation/
+          retention-days: 7
+
+  quality-gate:
+    name: Quality Gate
+    runs-on: ubuntu-latest
+    needs:
+      [
+        lint,
+        zig-test,
+        zig-build,
+        wasm-build,
+        e2e-test,
+        coverage,
+        cdp-test,
+        security-test,
+        perf-test,
+        a11y-test,
+        bdd-test,
+      ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v1
+        with:
+          version: ${{ env.ZIG_VERSION }}
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/download-artifact@v4
+        with:
+          name: wasm-binary
+          path: zig-out/wasm/
+      - run: bun install
+      - name: Install Playwright browsers
+        run: bunx playwright install chromium --with-deps
+      - name: Run full quality gate
+        run: bun scripts/quality-gate.js
+
+  qa-checklist:
+    name: QA Checklist
+    runs-on: ubuntu-latest
+    needs: [wasm-build]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v1
+        with:
+          version: ${{ env.ZIG_VERSION }}
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/download-artifact@v4
+        with:
+          name: wasm-binary
+          path: zig-out/wasm/
+      - run: bun install
+      - name: Run QA checklist
+        run: bun scripts/qa-checklist.js
+
+  metrics:
+    name: Quality Metrics
+    runs-on: ubuntu-latest
+    needs: [zig-test, wasm-build]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v1
+        with:
+          version: ${{ env.ZIG_VERSION }}
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install
+      - uses: actions/cache@v4
+        with:
+          path: .zig-cache
+          key: zig-${{ runner.os }}-${{ env.ZIG_VERSION }}-${{ hashFiles('src/**/*.zig') }}
+          restore-keys: zig-${{ runner.os }}-${{ env.ZIG_VERSION }}-
+      - name: Run metrics dashboard
+        run: bun scripts/metrics.js
+
   bench:
     name: Benchmark
     runs-on: ubuntu-latest
+    needs: [zig-test]
     steps:
       - uses: actions/checkout@v4
       - uses: mlugg/setup-zig@v1
