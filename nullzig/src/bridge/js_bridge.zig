@@ -56,8 +56,10 @@ pub const JsBridge = struct {
     };
 
     events: [MAX_EVENTS]Event = undefined,
+    event_head: u32 = 0,
     event_count: u32 = 0,
     commands: [MAX_COMMANDS]Command = undefined,
+    cmd_head: u32 = 0,
     cmd_count: u32 = 0,
     canvas_width: f32 = 0,
     canvas_height: f32 = 0,
@@ -68,29 +70,31 @@ pub const JsBridge = struct {
     }
 
     pub fn pushEvent(self: *Self, event: Event) void {
-        if (self.event_count < MAX_EVENTS) {
-            self.events[self.event_count] = event;
-            self.event_count += 1;
-        }
+        if (self.event_count >= MAX_EVENTS) return;
+        self.events[(self.event_head + self.event_count) % MAX_EVENTS] = event;
+        self.event_count += 1;
     }
 
     pub fn popEvent(self: *Self) ?Event {
         if (self.event_count == 0) return null;
+        const e = self.events[self.event_head];
+        self.event_head = (self.event_head + 1) % MAX_EVENTS;
         self.event_count -= 1;
-        return self.events[self.event_count];
+        return e;
     }
 
     pub fn pushCommand(self: *Self, cmd: Command) void {
-        if (self.cmd_count < MAX_COMMANDS) {
-            self.commands[self.cmd_count] = cmd;
-            self.cmd_count += 1;
-        }
+        if (self.cmd_count >= MAX_COMMANDS) return;
+        self.commands[(self.cmd_head + self.cmd_count) % MAX_COMMANDS] = cmd;
+        self.cmd_count += 1;
     }
 
     pub fn popCommand(self: *Self) ?Command {
         if (self.cmd_count == 0) return null;
+        const c = self.commands[self.cmd_head];
+        self.cmd_head = (self.cmd_head + 1) % MAX_COMMANDS;
         self.cmd_count -= 1;
-        return self.commands[self.cmd_count];
+        return c;
     }
 
     pub fn setCanvasSize(self: *Self, w: f32, h: f32, dpr: f32) void {
@@ -116,14 +120,15 @@ pub const JsBridge = struct {
     }
 
     pub fn clearEvents(self: *Self) void {
+        self.event_head = 0;
         self.event_count = 0;
     }
 
     pub fn clearCommands(self: *Self) void {
+        self.cmd_head = 0;
         self.cmd_count = 0;
     }
 };
-
 
 test "init" {
     const bridge = JsBridge.init();
@@ -137,8 +142,8 @@ test "push and pop event" {
     bridge.pushEvent(.{ .event_type = .keydown, .key_code = 65 });
     const e1 = bridge.popEvent();
     try testing.expect(e1 != null);
-    try testing.expectEqual(EventType.keydown, e1.?.event_type);
-    try testing.expectEqual(@as(f32, 100), bridge.popEvent().?.x);
+    try testing.expectEqual(EventType.click, e1.?.event_type);
+    try testing.expectApproxEqAbs(@as(f32, 200), e1.?.y, 1e-6);
 }
 
 test "push and pop command" {
@@ -147,7 +152,7 @@ test "push and pop command" {
     bridge.pushCommand(.{ .cmd_type = .set_attribute, .target_id = 1, .arg0 = 2, .arg1 = 3 });
     const c1 = bridge.popCommand();
     try testing.expect(c1 != null);
-    try testing.expectEqual(JsBridge.CommandType.set_attribute, c1.?.cmd_type);
+    try testing.expectEqual(JsBridge.CommandType.create_element, c1.?.cmd_type);
 }
 
 test "setCanvasSize" {
@@ -180,6 +185,42 @@ test "clearCommands" {
     try testing.expectEqual(@as(u32, 0), bridge.cmd_count);
 }
 
+test "FIFO order preserved for events" {
+    var bridge = JsBridge.init();
+    var i: u32 = 0;
+    while (i < 100) : (i += 1) {
+        bridge.pushEvent(.{ .event_type = .click, .x = @as(f32, @floatFromInt(i)) });
+    }
+    var j: u32 = 0;
+    while (j < 100) : (j += 1) {
+        const e = bridge.popEvent().?;
+        try testing.expectApproxEqAbs(@as(f32, @floatFromInt(j)), e.x, 1e-6);
+    }
+    try testing.expect(bridge.popEvent() == null);
+}
+
+test "FIFO order preserved for commands" {
+    var bridge = JsBridge.init();
+    var i: u32 = 0;
+    while (i < 100) : (i += 1) {
+        bridge.pushCommand(.{ .cmd_type = .set_text, .target_id = i });
+    }
+    var j: u32 = 0;
+    while (j < 100) : (j += 1) {
+        const c = bridge.popCommand().?;
+        try testing.expectEqual(j, c.target_id);
+    }
+    try testing.expect(bridge.popCommand() == null);
+}
+
+test "overflow silently drops events" {
+    var bridge = JsBridge.init();
+    var i: u32 = 0;
+    while (i < JsBridge.MAX_EVENTS + 100) : (i += 1) {
+        bridge.pushEvent(.{ .event_type = .click });
+    }
+    try testing.expectEqual(JsBridge.MAX_EVENTS, bridge.event_count);
+}
 
 test "perf: 100K events" {
     var bridge = JsBridge.init();
