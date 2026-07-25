@@ -234,12 +234,118 @@ test "EventDispatch: focus" {
     try testing.expectEqual(e1, ed.focus_entity);
 }
 
-test "EventDispatch: clearEvents" {
+test "EventDispatch: dispatch calls listener" {
     var ed = EventDispatch.init();
-    ed.pushEvent(.{ .event_type = .click, .target_id = 1 });
-    ed.pushEvent(.{ .event_type = .click, .target_id = 2 });
-    ed.clearEvents();
+    var ss = @import("style.zig").StyleStore.init();
+    var le = layout_mod.LayoutEngine.init(&ss);
+    var cs = component_mod.ComponentStore.init(&ss, &le);
+
+    const e1 = cs.create(.button);
+
+    var called = false;
+
+    const Ctx = struct {
+        flag: *bool,
+    };
+    var ctx = Ctx{ .flag = &called };
+
+    ed.register(e1, .click, @ptrCast(&struct {
+        fn handler(c: *anyopaque, _: UiEvent) void {
+            const casted: *Ctx = @ptrCast(@alignCast(c));
+            casted.flag.* = true;
+        }
+    }.handler), &ctx);
+
+    ed.dispatch(&cs, .{ .event_type = .click, .target_id = e1 });
+    try testing.expect(called);
+}
+
+test "EventDispatch: dispatch bubbles to parent" {
+    var ed = EventDispatch.init();
+    var ss = @import("style.zig").StyleStore.init();
+    var le = layout_mod.LayoutEngine.init(&ss);
+    var cs = component_mod.ComponentStore.init(&ss, &le);
+
+    const parent = cs.create(.container);
+    const child = cs.create(.button);
+    cs.addChild(parent, child);
+
+    var parent_called = false;
+    var child_called = false;
+
+    const ParentCtx = struct {
+        flag: *bool,
+    };
+    const ChildCtx = struct {
+        flag: *bool,
+    };
+    var pctx = ParentCtx{ .flag = &parent_called };
+    var cctx = ChildCtx{ .flag = &child_called };
+
+    ed.register(child, .click, @ptrCast(&struct {
+        fn handler(c: *anyopaque, _: UiEvent) void {
+            const casted: *ChildCtx = @ptrCast(@alignCast(c));
+            casted.flag.* = true;
+        }
+    }.handler), &cctx);
+
+    ed.register(parent, .click, @ptrCast(&struct {
+        fn handler(c: *anyopaque, _: UiEvent) void {
+            const casted: *ParentCtx = @ptrCast(@alignCast(c));
+            casted.flag.* = true;
+        }
+    }.handler), &pctx);
+
+    ed.dispatch(&cs, .{ .event_type = .click, .target_id = child });
+    try testing.expect(child_called);
+    try testing.expect(parent_called);
+}
+
+test "EventDispatch: processQueue processes all events" {
+    var ed = EventDispatch.init();
+    var ss = @import("style.zig").StyleStore.init();
+    var le = layout_mod.LayoutEngine.init(&ss);
+    var cs = component_mod.ComponentStore.init(&ss, &le);
+
+    const e1 = cs.create(.button);
+
+    var count: u32 = 0;
+    const CounterCtx = struct {
+        count: *u32,
+    };
+    var cctx = CounterCtx{ .count = &count };
+
+    ed.register(e1, .click, @ptrCast(&struct {
+        fn handler(c: *anyopaque, _: UiEvent) void {
+            const casted: *CounterCtx = @ptrCast(@alignCast(c));
+            casted.count.* += 1;
+        }
+    }.handler), &cctx);
+
+    ed.pushEvent(.{ .event_type = .click, .target_id = e1 });
+    ed.pushEvent(.{ .event_type = .click, .target_id = e1 });
+    ed.pushEvent(.{ .event_type = .click, .target_id = e1 });
+
+    ed.processQueue(&cs);
+    try testing.expectEqual(@as(u32, 3), count);
     try testing.expectEqual(@as(u32, 0), ed.event_count);
+}
+
+test "EventDispatch: hitTest delegates to layout" {
+    var ed = EventDispatch.init();
+    var ss = @import("style.zig").StyleStore.init();
+    var le = layout_mod.LayoutEngine.init(&ss);
+
+    const sid = ss.alloc();
+    const lid = le.alloc(sid);
+    le.nodes[lid].rect = .{ .x = 10, .y = 10, .w = 100, .h = 50 };
+
+    const hit = ed.hitTest(&le, lid, 50, 30);
+    try testing.expect(hit != null);
+    try testing.expectEqual(lid, hit.?);
+
+    const miss = ed.hitTest(&le, lid, 200, 200);
+    try testing.expect(miss == null);
 }
 
 test "perf: push/pop 100K events" {
