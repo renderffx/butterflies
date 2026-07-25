@@ -16,12 +16,12 @@ pub const WorkerPool = struct {
     task_head: std.atomic.Value(u32) = std.atomic.Value(u32).init(0),
     task_tail: std.atomic.Value(u32) = std.atomic.Value(u32).init(0),
     worker_count: u32,
-    running: bool = false,
+    running: std.atomic.Value(u32) = std.atomic.Value(u32).init(1),
 
     pub fn init(num_workers: u32) Self {
         return .{
             .worker_count = @min(num_workers, MAX_WORKERS),
-            .running = true,
+            .running = std.atomic.Value(u32).init(1),
         };
     }
 
@@ -62,11 +62,11 @@ pub const WorkerPool = struct {
     }
 
     pub fn shutdown(self: *Self) void {
-        self.running = false;
+        self.running.store(0, .release);
     }
 
     pub fn isRunning(self: *const Self) bool {
-        return self.running;
+        return self.running.load(.acquire) != 0;
     }
 };
 
