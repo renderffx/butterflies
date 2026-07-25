@@ -87,6 +87,18 @@ pub const LayoutEngine = struct {
 
     pub fn free(self: *Self, id: LayoutId) void {
         if (id >= MAX_LAYOUTS or !self.active[id]) return;
+        const parent_id = self.nodes[id].parent;
+        if (parent_id < MAX_LAYOUTS and self.active[parent_id]) {
+            var ci: u8 = 0;
+            while (ci < self.nodes[parent_id].child_count) : (ci += 1) {
+                if (self.nodes[parent_id].children[ci] == id) {
+                    const last = self.nodes[parent_id].child_count - 1;
+                    self.nodes[parent_id].children[ci] = self.nodes[parent_id].children[last];
+                    self.nodes[parent_id].child_count -= 1;
+                    break;
+                }
+            }
+        }
         self.active[id] = false;
         self.free_list[self.free_count] = id;
         self.free_count += 1;
@@ -467,6 +479,24 @@ test "LayoutEngine: display none hides children" {
 
     try testing.expectApproxEqAbs(@as(f32, 0), eng.nodes[c1].rect.w, 1e-6);
     try testing.expectApproxEqAbs(@as(f32, 0), eng.nodes[c1].rect.h, 1e-6);
+}
+
+test "LayoutEngine: free removes from parent" {
+    var ss = style.StyleStore.init();
+    var eng = LayoutEngine.init(&ss);
+    eng.setRootSize(400, 300);
+    const root_sid = ss.alloc();
+    const child_sid = ss.alloc();
+    const rid = eng.alloc(root_sid);
+    const c1 = eng.alloc(child_sid);
+    const c2 = eng.alloc(child_sid);
+    eng.addChild(rid, c1);
+    eng.addChild(rid, c2);
+    try testing.expectEqual(@as(u8, 2), eng.nodes[rid].child_count);
+    eng.free(c1);
+    try testing.expectEqual(@as(u8, 1), eng.nodes[rid].child_count);
+    eng.free(c2);
+    try testing.expectEqual(@as(u8, 0), eng.nodes[rid].child_count);
 }
 
 test "LayoutEngine: padding" {
