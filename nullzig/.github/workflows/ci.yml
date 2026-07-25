@@ -83,15 +83,17 @@ jobs:
           path: .zig-cache
           key: zig-${{ runner.os }}-${{ env.ZIG_VERSION }}-${{ hashFiles('src/**/*.zig') }}
           restore-keys: zig-${{ runner.os }}-${{ env.ZIG_VERSION }}-
+      - name: Create output directory
+        run: mkdir -p zig-out/wasm
       - name: Build WASM browser module
         run: zig build wasm-browser
       - name: Check WASM binary exists
-        run: test -f zig-out/wasm/nullzig-browser.wasm
+        run: test -f zig-out/wasm/butterflies-browser.wasm
       - name: Report WASM size
-        run: ls -lh zig-out/wasm/nullzig-browser.wasm
+        run: ls -lh zig-out/wasm/butterflies-browser.wasm
       - name: Enforce WASM size budget
         run: |
-          SIZE=$(stat -c%s zig-out/wasm/nullzig-browser.wasm)
+          SIZE=$(stat -c%s zig-out/wasm/butterflies-browser.wasm)
           echo "WASM size: ${SIZE} bytes (limit: ${WASM_SIZE_LIMIT})"
           if [ "$SIZE" -gt "$WASM_SIZE_LIMIT" ]; then
             echo "ERROR: WASM binary exceeds ${WASM_SIZE_LIMIT} byte budget"
@@ -101,7 +103,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: wasm-binary
-          path: zig-out/wasm/nullzig-browser.wasm
+          path: zig-out/wasm/butterflies-browser.wasm
           retention-days: 7
 
   e2e-test:

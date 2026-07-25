@@ -16,7 +16,7 @@ build/
 # Stray build artifacts
 nul
 test_hint.zig
-C:usersjayadnullzigtest_hint.zig
+C:usersjayadbutterfliestest_hint.zig
 
 # Runtime
 node_modules/
