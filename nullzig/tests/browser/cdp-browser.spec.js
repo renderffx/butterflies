@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * NullZig CDP-Powered E2E Browser Tests
+ * Butterflies CDP-Powered E2E Browser Tests
  *
  * Deep browser testing using Chrome DevTools Protocol for:
  * - Real browser stimulation (mouse, keyboard, touch, wheel)
@@ -65,7 +65,7 @@ test.describe('CDP: Real Browser Stimulation', () => {
     expect(memBefore.totalSize).toBeGreaterThan(0);
 
     await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       instance.exports.nz_init();
@@ -95,7 +95,7 @@ test.describe('CDP: Real Browser Stimulation', () => {
       page,
       `
       (async () => {
-        const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+        const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
         const bytes = await response.arrayBuffer();
         const { instance } = await WebAssembly.instantiate(bytes);
         instance.exports.nz_init();

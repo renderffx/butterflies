@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * NullZig Test Helpers
+ * Butterflies Test Helpers
  *
  * Shared utilities for all test suites.
  */
@@ -9,7 +9,7 @@ const { expect } = require('@playwright/test');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
-const WASM_PATH = path.join(ROOT, 'zig-out', 'wasm', 'nullzig-browser.wasm');
+const WASM_PATH = path.join(ROOT, 'zig-out', 'wasm', 'butterflies-browser.wasm');
 const PAGE_URL = 'http://localhost:8765/web/index.html';
 
 /**
@@ -17,7 +17,7 @@ const PAGE_URL = 'http://localhost:8765/web/index.html';
  */
 async function loadAndInit(page) {
   return page.evaluate(async () => {
-    const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+    const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
     if (!response.ok) throw new Error('WASM load failed');
     const bytes = await response.arrayBuffer();
     const { instance } = await WebAssembly.instantiate(bytes);
@@ -99,7 +99,7 @@ async function withErrorCollection(page, fn) {
  */
 async function createWasmInstance(page) {
   return page.evaluate(async () => {
-    const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+    const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
     const bytes = await response.arrayBuffer();
     const { instance } = await WebAssembly.instantiate(bytes);
     instance.exports.nz_init();

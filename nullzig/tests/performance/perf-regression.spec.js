@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * NullZig Performance Regression Test Suite
+ * Butterflies Performance Regression Test Suite
  *
  * CDP-powered performance testing with:
  * - Frame time regression detection
@@ -65,7 +65,7 @@ test.describe('Performance: Frame Time Regression', () => {
     await page.waitForTimeout(2000);
 
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -90,7 +90,7 @@ test.describe('Performance: Frame Time Regression', () => {
     await page.waitForTimeout(2000);
 
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -109,7 +109,7 @@ test.describe('Performance: Frame Time Regression', () => {
     await page.waitForTimeout(2000);
 
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -149,7 +149,7 @@ test.describe('Performance: Memory Leak Detection', () => {
     const memBefore = await getMemoryMetrics(page);
 
     await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -169,7 +169,7 @@ test.describe('Performance: Memory Leak Detection', () => {
     const snapshots = [];
     for (let round = 0; round < 5; round++) {
       await page.evaluate(async (r) => {
-        const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+        const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
         const bytes = await response.arrayBuffer();
         const { instance } = await WebAssembly.instantiate(bytes);
         const mod = instance.exports;
@@ -192,7 +192,7 @@ test.describe('Performance: Memory Leak Detection', () => {
     const memBefore = await getMemoryMetrics(page);
 
     await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -234,7 +234,7 @@ test.describe('Performance: Statistical Analysis', () => {
     await page.waitForTimeout(2000);
 
     const stats = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;

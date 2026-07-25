@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * NullZig CDP (Chrome DevTools Protocol) Test Utilities
+ * Butterflies CDP (Chrome DevTools Protocol) Test Utilities
  *
  * Deep browser integration using CDP for:
  * - Performance metrics collection (Performance domain)
@@ -12,7 +12,7 @@
  * - WebAssembly debugging support
  */
 
-const WASM_PATH = '../zig-out/wasm/nullzig-browser.wasm';
+const WASM_PATH = '../zig-out/wasm/butterflies-browser.wasm';
 const PAGE_URL = 'http://localhost:8765/web/index.html';
 
 /**
@@ -336,7 +336,7 @@ async function benchmarkWasmViaCDP(page, wasmPath = WASM_PATH) {
  */
 async function testWasmAdversarialInputs(page) {
   return page.evaluate(async () => {
-    const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+    const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
     const bytes = await response.arrayBuffer();
     const { instance } = await WebAssembly.instantiate(bytes);
     const mod = instance.exports;

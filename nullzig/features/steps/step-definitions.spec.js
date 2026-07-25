@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * NullZig Gherkin Step Definitions
+ * Butterflies Gherkin Step Definitions
  *
  * Complete step definitions for all 15 feature files.
  * Uses Playwright test runner with Cucumber-style step matching.
@@ -9,7 +9,7 @@
 const { test, expect } = require('@playwright/test');
 const path = require('path');
 
-const WASM_PATH = path.join(__dirname, '..', '..', 'zig-out', 'wasm', 'nullzig-browser.wasm');
+const WASM_PATH = path.join(__dirname, '..', '..', 'zig-out', 'wasm', 'butterflies-browser.wasm');
 const PAGE_URL = 'http://localhost:8765/web/index.html';
 
 let wasmMod = null;
@@ -18,7 +18,7 @@ let testState = {};
 async function ensureWasm(page) {
   if (!wasmMod) {
     wasmMod = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       return instance.exports;
@@ -188,7 +188,7 @@ test.describe('Gherkin: Memory Feature', () => {
   test('Scenario: WASM memory is available', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       return {
@@ -207,7 +207,7 @@ test.describe('Gherkin: Threading Feature', () => {
   test('Scenario: SPSC queue push and pop (WASM-side)', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -224,7 +224,7 @@ test.describe('Gherkin: Renderer Feature', () => {
   test('Scenario: Renderer produces vertices', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -246,7 +246,7 @@ test.describe('Gherkin: Renderer Feature', () => {
     const counts = [10, 50, 100];
     for (const count of counts) {
       const result = await page.evaluate(async (n) => {
-        const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+        const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
         const bytes = await response.arrayBuffer();
         const { instance } = await WebAssembly.instantiate(bytes);
         const mod = instance.exports;
@@ -267,7 +267,7 @@ test.describe('Gherkin: Events Feature', () => {
   test('Scenario: Event push through WASM', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -285,7 +285,7 @@ test.describe('Gherkin: Events Feature', () => {
   test('Scenario: Event with coordinates', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -302,7 +302,7 @@ test.describe('Gherkin: Styles Feature', () => {
   test('Scenario: Node style operations through WASM', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -323,7 +323,7 @@ test.describe('Gherkin: Layout Feature', () => {
   test('Scenario: Layout engine produces nodes', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -351,7 +351,7 @@ test.describe('Gherkin: Profiler Feature', () => {
   test('Scenario: Profiler scope count after frames', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -370,7 +370,7 @@ test.describe('Gherkin: Benchmark Feature', () => {
   test('Scenario: Benchmark frame timing', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -394,7 +394,7 @@ test.describe('Gherkin: Frame Scheduler Feature', () => {
   test('Scenario: Frame count increments with tick', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -408,7 +408,7 @@ test.describe('Gherkin: Frame Scheduler Feature', () => {
   test('Scenario: Large dt causes multiple steps', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -424,7 +424,7 @@ test.describe('Gherkin: ECS Feature', () => {
   test('Scenario: Entity creation through WASM', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -449,7 +449,7 @@ test.describe('Gherkin: Effects Feature', () => {
   test('Scenario: Effects fired during frames', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -468,7 +468,7 @@ test.describe('Gherkin: Math Feature', () => {
   test('Scenario: WASM handles extreme float values', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -488,7 +488,7 @@ test.describe('Gherkin: UI Component Feature', () => {
   test('Scenario: Complete UI pipeline', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;

@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * NullZig Security Test Suite
+ * Butterflies Security Test Suite
  *
  * Comprehensive security testing covering:
  * - Content Security Policy (CSP) enforcement
@@ -18,7 +18,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
-const WASM_PATH = path.join(ROOT, 'zig-out', 'wasm', 'nullzig-browser.wasm');
+const WASM_PATH = path.join(ROOT, 'zig-out', 'wasm', 'butterflies-browser.wasm');
 const PAGE_URL = 'http://localhost:8765/web/index.html';
 const WEB_DIR = path.join(ROOT, 'web');
 
@@ -94,7 +94,7 @@ test.describe('Security: WASM Memory Safety', () => {
   test('WASM linear memory stays within bounds', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -121,7 +121,7 @@ test.describe('Security: WASM Memory Safety', () => {
   test('WASM rejects NaN in signal creation', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -137,7 +137,7 @@ test.describe('Security: WASM Memory Safety', () => {
   test('WASM rejects NaN in canvas size', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -157,7 +157,7 @@ test.describe('Security: WASM Memory Safety', () => {
   test('WASM rejects negative canvas size', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -175,7 +175,7 @@ test.describe('Security: WASM Memory Safety', () => {
   test('WASM rejects canvas size > 16384', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -192,7 +192,7 @@ test.describe('Security: WASM Memory Safety', () => {
   test('WASM signal overflow returns sentinel', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -216,7 +216,7 @@ test.describe('Security: WASM Memory Safety', () => {
   test('WASM out-of-bounds signal read returns 0', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -232,7 +232,7 @@ test.describe('Security: WASM Memory Safety', () => {
   test('WASM double init does not crash', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -254,7 +254,7 @@ test.describe('Security: WASM Memory Safety', () => {
   test('WASM pre-init calls do not crash', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -279,7 +279,7 @@ test.describe('Security: Input Sanitization', () => {
   test('XSS via signal value is contained', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -350,7 +350,7 @@ test.describe('Security: Error Boundary Isolation', () => {
 
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;
@@ -373,7 +373,7 @@ test.describe('Security: Error Boundary Isolation', () => {
   test('Multiple adversarial inputs do not crash', async ({ page }) => {
     await page.goto(PAGE_URL);
     const result = await page.evaluate(async () => {
-      const response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      const response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
       const bytes = await response.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes);
       const mod = instance.exports;

@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * NullZig Accessibility Test Suite
+ * Butterflies Accessibility Test Suite
  *
  * a11y compliance testing for:
  * - Canvas ARIA attributes

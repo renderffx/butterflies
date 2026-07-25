@@ -1,10 +1,10 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 
-const WASM_PATH = '../zig-out/wasm/nullzig-browser.wasm';
+const WASM_PATH = '../zig-out/wasm/butterflies-browser.wasm';
 const PAGE_URL = 'http://localhost:8765/web/index.html';
 
-test.describe('NullZig Framework Browser Tests', () => {
+test.describe('Butterflies Framework Browser Tests', () => {
   test('WASM module loads and all core systems work', async ({ page }) => {
     const errors = [];
     page.on('pageerror', err => errors.push(err.message));

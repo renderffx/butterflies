@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * NullZig Visual Regression Test Suite
+ * Butterflies Visual Regression Test Suite
  *
  * Screenshot-based visual testing using Playwright's
  * built-in screenshot comparison capabilities.

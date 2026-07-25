@@ -1,7 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 
-const WASM_PATH = '../zig-out/wasm/nullzig-browser.wasm';
+const WASM_PATH = '../zig-out/wasm/butterflies-browser.wasm';
 const PAGE_URL = 'http://localhost:8765/web/index.html';
 
 test.describe('Full Architecture Integration', () => {
