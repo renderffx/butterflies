@@ -7,9 +7,13 @@ const CACHE_LINE: usize = 64;
 /// Uses cache-line alignment to prevent false sharing between head and tail.
 /// Capacity is fixed at compile time (power of 2 minus 1 usable slots).
 pub fn LockFreeQueue(comptime T: type) type {
+    return LockFreeQueueCapacity(T, 1 << 14);
+}
+
+pub fn LockFreeQueueCapacity(comptime T: type, comptime capacity: u32) type {
     return struct {
         const Self = @This();
-        const CAPACITY: u32 = 1 << 14;
+        const CAPACITY: u32 = capacity;
 
         buf: [CAPACITY]T align(CACHE_LINE) = undefined,
         head: std.atomic.Value(u32) = std.atomic.Value(u32).init(0),
