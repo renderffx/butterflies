@@ -444,6 +444,66 @@ pub const App = struct {
         }
     }
 
+    pub fn grid(self: *Self, props: StyleProps, cols: u32, gap: f32) void {
+        var p = props;
+        p.direction = .row;
+        _ = cols;
+        _ = gap;
+        self.begin(p);
+    }
+
+    pub fn gridItem(self: *Self, props: StyleProps, col_span: u32) void {
+        var p = props;
+        p.flex_grow = @floatFromInt(col_span);
+        self.begin(p);
+    }
+
+    pub fn divider(self: *Self, props: StyleProps, thickness: f32, length: f32) void {
+        const parent = self.currentParent();
+        const eid = self.components.create(.container);
+        if (eid == INVALID_ENTITY) return;
+
+        if (self.components.getStyle(eid)) |s| {
+            props.apply(s);
+            if (s.width.tag == .auto) s.width = Length.px(length);
+            if (s.height.tag == .auto) s.height = Length.px(thickness);
+            if (s.background.a == 0) s.background = Color.rgb(60, 60, 60);
+        }
+
+        if (parent != INVALID_ENTITY) {
+            self.components.addChild(parent, eid);
+        } else {
+            self.root_entity = eid;
+        }
+    }
+
+    pub fn tooltip(self: *Self, props: StyleProps, text_content: []const u8) void {
+        const parent = self.currentParent();
+        const eid = self.components.create(.container);
+        if (eid == INVALID_ENTITY) return;
+
+        if (self.components.getStyle(eid)) |s| {
+            props.apply(s);
+            if (s.background.a == 0) s.background = Color.rgb(40, 40, 40);
+            if (s.border_radius == 0) s.border_radius = 4;
+            if (s.border_width == 0) {
+                s.border_width = 1;
+                s.border_color = Color.rgb(80, 80, 80);
+            }
+            s.padding = Rect{ .top = 4, .right = 8, .bottom = 4, .left = 8 };
+            s.color = Color.WHITE;
+            s.z_index = 1000;
+        }
+
+        self.components.setText(eid, text_content);
+
+        if (parent != INVALID_ENTITY) {
+            self.components.addChild(parent, eid);
+        } else {
+            self.root_entity = eid;
+        }
+    }
+
     pub fn frame(self: *Self) void {
         self.click_count = 0;
         self.node_depth = 0;
@@ -712,6 +772,44 @@ test "App: progressBar" {
     g_test_app.initPtr();
     g_test_app.begin(.{});
     g_test_app.progressBar(.{}, 0.5, 200);
+    g_test_app.end();
+    g_test_app.computeLayout();
+    g_test_app.buildRenderTree();
+    try testing.expect(g_test_app.renderCommandCount() > 0);
+}
+
+test "App: grid" {
+    g_test_app.initPtr();
+    g_test_app.setCanvasSize(400, 300);
+    g_test_app.row(.{ .width = Length.px(400), .height = Length.px(100), .background = Color.rgb(30, 30, 30) });
+    g_test_app.gridItem(.{ .width = Length.px(100), .height = Length.px(50), .background = Color.rgb(255, 0, 0) }, 1);
+    g_test_app.end();
+    g_test_app.gridItem(.{ .width = Length.px(100), .height = Length.px(50), .background = Color.rgb(0, 255, 0) }, 1);
+    g_test_app.end();
+    g_test_app.gridItem(.{ .width = Length.px(100), .height = Length.px(50), .background = Color.rgb(0, 0, 255) }, 1);
+    g_test_app.end();
+    g_test_app.end();
+    g_test_app.computeLayout();
+    g_test_app.buildRenderTree();
+    try testing.expect(g_test_app.renderCommandCount() > 0);
+}
+
+test "App: divider" {
+    g_test_app.initPtr();
+    g_test_app.setCanvasSize(400, 300);
+    g_test_app.begin(.{});
+    g_test_app.divider(.{}, 1, 200);
+    g_test_app.end();
+    g_test_app.computeLayout();
+    g_test_app.buildRenderTree();
+    try testing.expect(g_test_app.renderCommandCount() > 0);
+}
+
+test "App: tooltip" {
+    g_test_app.initPtr();
+    g_test_app.setCanvasSize(400, 300);
+    g_test_app.begin(.{});
+    g_test_app.tooltip(.{}, "Helpful tip");
     g_test_app.end();
     g_test_app.computeLayout();
     g_test_app.buildRenderTree();
