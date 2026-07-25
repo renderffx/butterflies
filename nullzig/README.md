@@ -1,4 +1,4 @@
-# nullzig
+# butterflies
 
 a reactive ui framework that runs in the browser, written in zig, compiled to webassembly, rendered with webgpu.
 
@@ -16,7 +16,7 @@ you write zig code. it compiles to a small wasm binary. the browser loads it and
     </linearGradient>
   </defs>
   <rect x="0" y="0" width="720" height="320" rx="12" fill="#0f0f16"/>
-  <text x="360" y="30" text-anchor="middle" fill="#888" font-family="monospace" font-size="11">how nullzig works</text>
+  <text x="360" y="30" text-anchor="middle" fill="#888" font-family="monospace" font-size="11">how butterflies works</text>
   <rect x="30" y="50" width="200" height="80" rx="8" fill="url(#g1)" stroke="#3b82f6" stroke-width="1"/>
   <text x="130" y="80" text-anchor="middle" fill="#3b82f6" font-family="monospace" font-size="12" font-weight="bold">zig source</text>
   <text x="130" y="100" text-anchor="middle" fill="#666" font-family="monospace" font-size="10">signals, widgets, math</text>
@@ -63,7 +63,7 @@ here is what the kitchen sink example looks like when rendered:
 
 <svg width="500" height="400" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
   <rect x="0" y="0" width="500" height="400" rx="10" fill="#0f0f16"/>
-  <text x="20" y="28" fill="#ccc" font-family="monospace" font-size="13" font-weight="bold">nullzig kitchen sink</text>
+  <text x="20" y="28" fill="#ccc" font-family="monospace" font-size="13" font-weight="bold">butterflies kitchen sink</text>
   <text x="20" y="44" fill="#666" font-family="monospace" font-size="10">every widget and pattern in one place</text>
   <rect x="20" y="55" width="55" height="24" rx="4" fill="#3b82f6"/>
   <text x="47" y="71" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10">home</text>
@@ -118,7 +118,7 @@ curl -fsSL https://bun.sh/install | bash
 
 # clone and enter the repo
 git clone https://github.com/renderffx/road-track.git
-cd road-track/nullzig
+cd road-track/butterflies
 
 # install npm deps
 bun install
@@ -434,7 +434,7 @@ this runs all the zig unit tests including the kitchen sink tests.
 
 ## memory model
 
-nullzig does zero heap allocations at runtime. here is how:
+butterflies does zero heap allocations at runtime. here is how:
 
 <svg width="600" height="200" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
   <rect x="0" y="0" width="600" height="200" rx="10" fill="#0f0f16"/>
@@ -470,7 +470,7 @@ string interning means if you use the same string in 100 places, it only exists 
 
 ## signals and reactivity
 
-nullzig has a reactive signal graph. when a signal changes, anything that depends on it gets re-evaluated.
+butterflies has a reactive signal graph. when a signal changes, anything that depends on it gets re-evaluated.
 
 ```zig
 // signals are created through the wasm api
@@ -542,7 +542,7 @@ that one command builds, tests, measures coverage, runs mutation testing, and gi
 ## project structure
 
 ```
-nullzig/
+butterflies/
   src/
     api.zig              the app struct with all widgets
     wasm_entry.zig       wasm exports (nz_init, nz_tick, etc)
@@ -600,15 +600,15 @@ nullzig/
 bun run build:prod:check
 
 # the output is at:
-# zig-out/wasm/nullzig-browser.wasm
+# zig-out/wasm/butterflies-browser.wasm
 ```
 
 for deployment, copy the `web/` folder and the wasm binary to any static host. there is an nginx config included if you want to serve it yourself.
 
 ```bash
 # quick test with nginx
-cp nginx.conf /etc/nginx/sites-available/nullzig.conf
-ln -s /etc/nginx/sites-available/nullzig.conf /etc/nginx/sites-enabled/
+cp nginx.conf /etc/nginx/sites-available/butterflies.conf
+ln -s /etc/nginx/sites-available/butterflies.conf /etc/nginx/sites-enabled/
 nginx -t && systemctl reload nginx
 ```
 

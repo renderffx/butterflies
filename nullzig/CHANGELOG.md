@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to NullZig will be documented in this file.
+All notable changes to Butterflies will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -36,7 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Initial release of NullZig HPC Reactive UI Framework
+- Initial release of Butterflies HPC Reactive UI Framework
 - 22 core modules: Signal, EffectSystem, DirtyTracker, NodeTree, ElementPool, Renderer, GpuDevice, WasmGpuBridge, LockFreeQueue, WebWorkerPool, WorkerPool, SlabAllocator, ArenaAllocator, StringIntern, TypedSlab, JsBridge, WasmMemory, Console, PerfNow, WasmTimer, FrameScheduler, EventLoop
 - 5 UI modules: StyleStore, LayoutEngine, ComponentStore, RenderTree, EventDispatch
 - WASM browser build with WebGPU rendering pipeline
