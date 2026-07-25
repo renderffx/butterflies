@@ -1,0 +1,25 @@
+{
+  "env": {
+    "browser": true,
+    "es2022": true,
+    "webgpu": true
+  },
+  "parserOptions": {
+    "ecmaVersion": "latest",
+    "sourceType": "script"
+  },
+  "rules": {
+    "no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }],
+    "no-undef": "error",
+    "no-redeclare": "error",
+    "eqeqeq": ["error", "always"],
+    "no-throw-literal": "error",
+    "no-debugger": "warn",
+    "no-alert": "warn",
+    "prefer-const": "error",
+    "no-var": "error",
+    "curly": ["error", "multi-line"],
+    "no-implicit-globals": "error"
+  },
+  "ignorePatterns": ["node_modules/", "zig-out/", "build/", "*.min.js"]
+}
