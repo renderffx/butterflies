@@ -6,7 +6,7 @@
   var logEl = document.getElementById('log');
 
   var MAX_LOG_LINES = 200;
-  var WASM_PATH = 'zig-out/wasm/nullzig-browser.wasm';
+  var WASM_PATH = 'zig-out/wasm/butterflies-browser.wasm';
   var MAX_VERTICES = 4 * 1024;
   var MAX_INDICES = 6 * 1024;
   var DRAIN_LIMIT = 256;
@@ -37,9 +37,9 @@
       logEl.scrollTop = logEl.scrollHeight;
     }
     if (ok !== false) {
-      console.log('[NullZig]', msg);
+      console.log('[Butterflies]', msg);
     } else {
-      console.error('[NullZig]', msg);
+      console.error('[Butterflies]', msg);
     }
   }
 
@@ -76,7 +76,7 @@
 
   function validateNumber(n, name) {
     if (typeof n !== 'number' || !isFinite(n)) {
-      console.warn('[NullZig] Invalid ' + name + ':', n);
+      console.warn('[Butterflies] Invalid ' + name + ':', n);
       return false;
     }
     return true;
@@ -315,7 +315,7 @@
     try {
       textureView = context.getCurrentTexture().createView();
     } catch (e) {
-      console.warn('[NullZig] Failed to get current texture:', e.message);
+      console.warn('[Butterflies] Failed to get current texture:', e.message);
       return;
     }
 
@@ -422,7 +422,7 @@
 
     if (bytes.byteLength > WASM_SIZE_BUDGET) {
       console.warn(
-        '[NullZig] WASM binary exceeds size budget: ' +
+        '[Butterflies] WASM binary exceeds size budget: ' +
           (bytes.byteLength / 1024).toFixed(0) +
           'KB > ' +
           (WASM_SIZE_BUDGET / 1024).toFixed(0) +
@@ -491,7 +491,7 @@
       try {
         mod.nz_tick(dt);
       } catch (e) {
-        console.error('[NullZig] Tick error:', e);
+        console.error('[Butterflies] Tick error:', e);
         stopRenderLoop();
         showErrorScreen('Tick crashed: ' + e.message);
         return;
@@ -655,12 +655,12 @@
     log('Render loop started', true);
     log('Events: click, mousedown/up, mousemove, keydown/up, wheel, touch', true);
 
-    log('=== NullZig GPU Framework Running ===', true);
+    log('=== Butterflies GPU Framework Running ===', true);
     window.__nz_test_results = { passed: true };
   } catch (err) {
     showErrorScreen('Fatal: ' + err.message);
     window.__nz_test_results = { passed: false, error: err.message };
-    console.error('[NullZig] Fatal:', err);
+    console.error('[Butterflies] Fatal:', err);
     cleanup();
   }
 })();

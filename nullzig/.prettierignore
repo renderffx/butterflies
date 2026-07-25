@@ -1,0 +1,6 @@
+node_modules/
+zig-out/
+build/
+*.wasm
+*.zig
+*.wgsl
