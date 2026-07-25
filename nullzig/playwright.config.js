@@ -40,7 +40,7 @@ module.exports = defineConfig({
         viewport: { width: 375, height: 812 },
         isMobile: true,
         hasTouch: true,
-        userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) NullZig/1.0',
+        userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) Butterflies/1.0',
       },
     },
     {

@@ -1,5 +1,5 @@
 {
-  "name": "nullzig",
+  "name": "butterflies",
   "version": "0.2.0",
   "private": true,
   "description": "HPC Reactive UI Framework - Zig + WebGPU + WASM",
@@ -18,8 +18,8 @@
     "build:release": "zig build -Doptimize=ReleaseFast",
     "build:wasm": "zig build wasm-browser",
     "build:wasm:dev": "zig build wasm-dev",
-    "build:prod": "zig build -Doptimize=ReleaseFast && zig build wasm-browser && echo 'Production build complete: zig-out/wasm/nullzig-browser.wasm'",
-    "build:prod:check": "bun run build:prod && bun -e \"const fs=require('fs');const s=fs.statSync('zig-out/wasm/nullzig-browser.wasm');const limit=2*1024*1024;console.log('WASM size: '+(s.size/1024).toFixed(1)+'KB');if(s.size>limit){console.error('ERROR: WASM exceeds '+limit/1024/1024+'MB budget');process.exit(1)}\"",
+    "build:prod": "zig build -Doptimize=ReleaseFast && zig build wasm-browser && echo 'Production build complete: zig-out/wasm/butterflies-browser.wasm'",
+    "build:prod:check": "bun run build:prod && bun -e \"const fs=require('fs');const s=fs.statSync('zig-out/wasm/butterflies-browser.wasm');const limit=2*1024*1024;console.log('WASM size: '+(s.size/1024).toFixed(1)+'KB');if(s.size>limit){console.error('ERROR: WASM exceeds '+limit/1024/1024+'MB budget');process.exit(1)}\"",
     "build:verify": "bun scripts/build-verify.js",
     "test": "zig build test && bunx playwright test",
     "test:zig": "zig build test",
