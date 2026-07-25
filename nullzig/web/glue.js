@@ -18,7 +18,7 @@
   try {
     var response;
     try {
-      response = await fetch('../zig-out/wasm/nullzig-browser.wasm');
+      response = await fetch('../zig-out/wasm/butterflies-browser.wasm');
     } catch (e) {
       throw new Error('Network error fetching WASM: ' + e.message);
     }
@@ -40,7 +40,7 @@
     log('WASM module loaded, ' + Object.keys(mod).length + ' exports', true);
 
     var exports = Object.keys(mod).filter(function(k) { return k.startsWith('nz_'); });
-    log('NullZig exports: ' + exports.length, exports.length > 0);
+    log('Butterflies exports: ' + exports.length, exports.length > 0);
 
     if (typeof mod.nz_init !== 'function') {
       throw new Error('Missing required export: nz_init');

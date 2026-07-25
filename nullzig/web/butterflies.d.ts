@@ -1,11 +1,11 @@
 /**
- * NullZig WASM Bridge TypeScript Declarations
+ * Butterflies WASM Bridge TypeScript Declarations
  *
  * These declarations describe the exported WASM functions
- * available from nullzig-browser.wasm
+ * available from butterflies-browser.wasm
  */
 
-export interface NullZigExports {
+export interface ButterfliesExports {
   // Core lifecycle
   nz_init(): void;
   nz_tick(dt: number): void;
@@ -70,13 +70,13 @@ export interface NullZigExports {
   memory: WebAssembly.Memory;
 }
 
-export interface NullZigTestResults {
+export interface ButterfliesTestResults {
   passed: boolean;
   error?: string;
 }
 
 declare global {
   interface Window {
-    __nz_test_results?: NullZigTestResults;
+    __nz_test_results?: ButterfliesTestResults;
   }
 }

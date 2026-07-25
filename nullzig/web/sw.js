@@ -1,10 +1,10 @@
-const CACHE_NAME = 'nullzig-v1';
+const CACHE_NAME = 'butterflies-v1';
 const PRECACHE_URLS = [
   './',
   './index.html',
   './framework.js',
   './shaders.wgsl',
-  '../zig-out/wasm/nullzig-browser.wasm',
+  '../zig-out/wasm/butterflies-browser.wasm',
 ];
 
 self.addEventListener('install', function (event) {
