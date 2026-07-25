@@ -198,6 +198,10 @@ pub fn Vec3(comptime T: type) type {
             return vecToSelf(@max(a.toVec(), b.toVec()));
         }
 
+        pub inline fn clamp(v: Self, lo: Self, hi: Self) Self {
+            return max(lo, min(hi, v));
+        }
+
         pub inline fn negate(a: Self) Self {
             return vecToSelf(-a.toVec());
         }
@@ -283,6 +287,30 @@ pub fn Vec4(comptime T: type) type {
             const bv = b.toVec();
             const diff = bv - av;
             return vecToSelf(av + diff * @as(V, @splat(t)));
+        }
+
+        pub inline fn dist(a: Self, b: Self) T {
+            return a.sub(b).len();
+        }
+
+        pub inline fn distSq(a: Self, b: Self) T {
+            return a.sub(b).lenSq();
+        }
+
+        pub inline fn min(a: Self, b: Self) Self {
+            return vecToSelf(@min(a.toVec(), b.toVec()));
+        }
+
+        pub inline fn max(a: Self, b: Self) Self {
+            return vecToSelf(@max(a.toVec(), b.toVec()));
+        }
+
+        pub inline fn clamp(v: Self, lo: Self, hi: Self) Self {
+            return max(lo, min(hi, v));
+        }
+
+        pub inline fn negate(a: Self) Self {
+            return vecToSelf(-a.toVec());
         }
 
         pub inline fn eq(a: Self, b: Self) bool {
@@ -697,6 +725,61 @@ test "Vec4: normalize" {
     const n = v.normalize();
     try testing.expectEqual(@as(f32, 0.0), n.x);
     try testing.expectEqual(@as(f32, 1.0), n.w);
+}
+
+test "Vec4: dist" {
+    const a = Vec4(f32).init(0.0, 0.0, 0.0, 0.0);
+    const b = Vec4(f32).init(1.0, 0.0, 0.0, 0.0);
+    try testing.expectEqual(@as(f32, 1.0), a.dist(b));
+}
+
+test "Vec4: distSq" {
+    const a = Vec4(f32).init(0.0, 0.0, 0.0, 0.0);
+    const b = Vec4(f32).init(3.0, 4.0, 0.0, 0.0);
+    try testing.expectEqual(@as(f32, 25.0), a.distSq(b));
+}
+
+test "Vec4: min/max" {
+    const a = Vec4(f32).init(1.0, 5.0, 3.0, 9.0);
+    const b = Vec4(f32).init(4.0, 2.0, 6.0, 1.0);
+    const mn = a.min(b);
+    const mx = a.max(b);
+    try testing.expectEqual(@as(f32, 1.0), mn.x);
+    try testing.expectEqual(@as(f32, 2.0), mn.y);
+    try testing.expectEqual(@as(f32, 3.0), mn.z);
+    try testing.expectEqual(@as(f32, 1.0), mn.w);
+    try testing.expectEqual(@as(f32, 4.0), mx.x);
+    try testing.expectEqual(@as(f32, 5.0), mx.y);
+    try testing.expectEqual(@as(f32, 6.0), mx.z);
+    try testing.expectEqual(@as(f32, 9.0), mx.w);
+}
+
+test "Vec4: clamp" {
+    const v = Vec4(f32).init(15.0, -5.0, 7.0, 0.5);
+    const lo = Vec4(f32).init(0.0, 0.0, 0.0, 0.0);
+    const hi = Vec4(f32).init(10.0, 10.0, 10.0, 10.0);
+    const r = v.clamp(lo, hi);
+    try testing.expectEqual(@as(f32, 10.0), r.x);
+    try testing.expectEqual(@as(f32, 0.0), r.y);
+    try testing.expectEqual(@as(f32, 7.0), r.z);
+    try testing.expectEqual(@as(f32, 0.5), r.w);
+}
+
+test "Vec4: negate" {
+    const v = Vec4(f32).init(3.0, -4.0, 5.0, -6.0);
+    const n = v.negate();
+    try testing.expectEqual(@as(f32, -3.0), n.x);
+    try testing.expectEqual(@as(f32, 4.0), n.y);
+    try testing.expectEqual(@as(f32, -5.0), n.z);
+    try testing.expectEqual(@as(f32, 6.0), n.w);
+}
+
+test "Vec4: eq" {
+    const a = Vec4(f32).init(1.0, 2.0, 3.0, 4.0);
+    const b = Vec4(f32).init(1.0, 2.0, 3.0, 4.0);
+    const c = Vec4(f32).init(1.0, 2.0, 3.0, 5.0);
+    try testing.expect(a.eq(b));
+    try testing.expect(!a.eq(c));
 }
 
 // ====================== TESTS: Mat4 ======================
