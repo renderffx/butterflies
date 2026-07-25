@@ -139,7 +139,7 @@ pub const BenchRunner = struct {
     pub fn printReport(self: *const Self, writer: anytype) !void {
         try writer.print("\n", .{});
         try writer.print("╔══════════════════════════════════════════════════════════════════════════╗\n", .{});
-        try writer.print("║                    NULLZIG BENCHMARK REPORT                             ║\n", .{});
+        try writer.print("║                    BUTTERFLIES BENCHMARK REPORT                             ║\n", .{});
         try writer.print("╠══════════════════════════════════════════════════════════════════════════╣\n", .{});
 
         var i: u32 = 0;

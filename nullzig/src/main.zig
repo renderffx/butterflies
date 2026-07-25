@@ -335,7 +335,7 @@ pub fn main() !void {
     _ = g_event_loop.addTimer(@intFromFloat(DT * 2_000_000_000), eventLoopTimerCb, null, false);
     try stdout.print("  [16/22] EventLoop: 3 timers (60Hz, 2Hz, 0.5Hz)\n", .{});
 
-    console.log("NullZig Command Center initialized");
+    console.log("Butterflies Command Center initialized");
     console.logInt(@intCast(ENTITY_COUNT));
     console.logFloat(FPS_TARGET);
     console.log("All 22 modules online");
@@ -910,7 +910,7 @@ pub fn main() !void {
     try stdout.print("\n", .{});
     try stdout.print("\x1b[1;32m", .{});
     try stdout.print("  \x1b[1;32m══════════════════════════════════════════════════════════════════════════════\x1b[0m\n", .{});
-    try stdout.print("  \x1b[1;32m NULLZIG: 22 MODULES | ZERO-ALLOC CORE | SIMD | LOCK-FREE | REACTIVE | HPC  \x1b[0m\n", .{});
+    try stdout.print("  \x1b[1;32m BUTTERFLIES: 22 MODULES | ZERO-ALLOC CORE | SIMD | LOCK-FREE | REACTIVE | HPC  \x1b[0m\n", .{});
     try stdout.print("  \x1b[1;32m══════════════════════════════════════════════════════════════════════════════\x1b[0m\n", .{});
     try stdout.print("  \x1b[0m\n", .{});
     try stdout.print("  Modules exercised:\n", .{});
@@ -929,7 +929,7 @@ pub fn main() !void {
 fn printHeader(writer: anytype) !void {
     try writer.print("\x1b[1;36m", .{});
     try writer.print("  ╔══════════════════════════════════════════════════════════════════════════════╗\n", .{});
-    try writer.print("  ║           NULLZIG — HPC REACTIVE UI FRAMEWORK COMMAND CENTER               ║\n", .{});
+    try writer.print("  ║           BUTTERFLIES — HPC REACTIVE UI FRAMEWORK COMMAND CENTER               ║\n", .{});
     try writer.print("  ║  22 Modules | Zero-Alloc Core | SIMD | Lock-Free | Reactive | Bare-Metal  ║\n", .{});
     try writer.print("  ╚══════════════════════════════════════════════════════════════════════════════╝\n", .{});
     try writer.print("\x1b[0m", .{});
@@ -1696,7 +1696,7 @@ fn runHpcBenchmarks(writer: anytype, allocator: std.mem.Allocator) !void {
     try writer.print("    Branch Mispredict:   ~15ns penalty\n", .{});
     try writer.print("\n", .{});
     try writer.print("  \x1b[1;32m══════════════════════════════════════════════════════════════════════════════\x1b[0m\n", .{});
-    try writer.print("  \x1b[1;32m NULLZIG: HPC BENCHMARK SUITE COMPLETE — ALL 22 MODULES BENCHMARKED        \x1b[0m\n", .{});
+    try writer.print("  \x1b[1;32m BUTTERFLIES: HPC BENCHMARK SUITE COMPLETE — ALL 22 MODULES BENCHMARKED        \x1b[0m\n", .{});
     try writer.print("  \x1b[1;32m══════════════════════════════════════════════════════════════════════════════\x1b[0m\n", .{});
 }
 

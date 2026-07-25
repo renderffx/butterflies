@@ -46,7 +46,7 @@ fn renderApp() void {
     });
 
     // title bar
-    app.text("nullzig kitchen sink", .{});
+    app.text("butterflies kitchen sink", .{});
     app.text("every widget and pattern in one place", .{});
     app.spacer(0, 16);
 
@@ -206,7 +206,7 @@ fn renderAboutTab() void {
         .padding = Rect.all(16),
     });
 
-    app.text("about nullzig", .{});
+    app.text("about butterflies", .{});
     app.spacer(0, 8);
     app.text("zig compiled to wasm", .{});
     app.text("rendered with webgpu", .{});

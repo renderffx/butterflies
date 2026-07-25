@@ -268,7 +268,7 @@ test "integration: full UI pipeline - component -> layout -> render_tree -> gpu"
     cs.addChild(content, header);
 
     const title = cs.create(.text);
-    cs.setText(title, "NullZig Dashboard");
+    cs.setText(title, "Butterflies Dashboard");
     cs.getStyle(title).?.color = style_mod.Color.WHITE;
     cs.addChild(header, title);
 
