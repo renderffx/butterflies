@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 
 /**
- * NullZig Enhanced Quality Metrics Dashboard
+ * Butterflies Enhanced Quality Metrics Dashboard
  *
  * Comprehensive metrics including:
  * - Source code statistics
@@ -21,7 +21,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 
 function getWasmSize() {
-  const wasmPath = path.join(ROOT, 'zig-out', 'wasm', 'nullzig-browser.wasm');
+  const wasmPath = path.join(ROOT, 'zig-out', 'wasm', 'butterflies-browser.wasm');
   if (!fs.existsSync(wasmPath)) return null;
   return fs.statSync(wasmPath).size;
 }
@@ -131,7 +131,7 @@ function main() {
   const testFileCount = getTestFileCount();
 
   console.log('');
-  console.log('  NullZig Quality Metrics Dashboard');
+  console.log('  Butterflies Quality Metrics Dashboard');
   console.log('  ' + '='.repeat(64));
   console.log('');
   console.log('  Source Code:');

@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 
 /**
- * NullZig Enhanced Quality Gate
+ * Butterflies Enhanced Quality Gate
  *
  * 7-phase quality gate with all checks:
  * Phase 1: Compilation (all targets)
@@ -42,7 +42,7 @@ function run(name, cmd, opts = {}) {
 
 function main() {
   console.log('');
-  console.log('  NullZig Quality Gate - Nuclear Edition');
+  console.log('  Butterflies Quality Gate - Nuclear Edition');
   console.log('  ' + '='.repeat(50));
   console.log('');
 
@@ -86,7 +86,7 @@ function main() {
   check('Prettier Format', run('format', 'bunx prettier --check web/'));
 
   console.log('\nPhase 4: WASM Size Budget\n');
-  const wasmPath = path.join(ROOT, 'zig-out', 'wasm', 'nullzig-browser.wasm');
+  const wasmPath = path.join(ROOT, 'zig-out', 'wasm', 'butterflies-browser.wasm');
   if (fs.existsSync(wasmPath)) {
     const wasmSize = fs.statSync(wasmPath).size;
     const sizeMB = (wasmSize / 1024 / 1024).toFixed(2);

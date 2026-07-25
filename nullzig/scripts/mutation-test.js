@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 
 /**
- * NullZig Enhanced Mutation Testing Tool
+ * Butterflies Enhanced Mutation Testing Tool
  *
  * Advanced mutation operators:
  *  - Arithmetic: + -> -, * -> /, % -> +
@@ -173,7 +173,7 @@ function main() {
   const dryRun = args.includes('--dry-run');
 
   console.log('');
-  console.log('  NullZig Enhanced Mutation Testing');
+  console.log('  Butterflies Enhanced Mutation Testing');
   console.log('  ' + '='.repeat(60));
   console.log(`  Max mutants: ${maxMutants}`);
   console.log(`  Mode: ${dryRun ? 'DRY RUN (report only)' : 'LIVE (apply and test)'}`);

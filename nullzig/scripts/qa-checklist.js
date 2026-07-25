@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 
 /**
- * NullZig Enhanced QA Checklist Validator
+ * Butterflies Enhanced QA Checklist Validator
  *
  * 100+ automated QA checks covering:
  * - Compilation (all targets)
@@ -99,7 +99,7 @@ const CHECKLIST = [
       {
         name: 'WASM binary under 2MB',
         validate: () => {
-          const wasmPath = path.join(ROOT, 'zig-out', 'wasm', 'nullzig-browser.wasm');
+          const wasmPath = path.join(ROOT, 'zig-out', 'wasm', 'butterflies-browser.wasm');
           if (!fs.existsSync(wasmPath)) return { pass: false, msg: 'WASM binary not found' };
           const size = fs.statSync(wasmPath).size;
           return { pass: size <= 2 * 1024 * 1024, msg: `${(size / 1024 / 1024).toFixed(2)}MB` };
@@ -108,7 +108,7 @@ const CHECKLIST = [
       {
         name: 'WASM binary exists',
         validate: () => {
-          const wasmPath = path.join(ROOT, 'zig-out', 'wasm', 'nullzig-browser.wasm');
+          const wasmPath = path.join(ROOT, 'zig-out', 'wasm', 'butterflies-browser.wasm');
           return {
             pass: fs.existsSync(wasmPath),
             msg: fs.existsSync(wasmPath) ? 'exists' : 'missing',
@@ -309,7 +309,7 @@ const CHECKLIST = [
 
 function main() {
   console.log('');
-  console.log('  NullZig QA Checklist Validator');
+  console.log('  Butterflies QA Checklist Validator');
   console.log('  ' + '='.repeat(50));
   console.log('');
 

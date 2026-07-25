@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 
 /**
- * NullZig Enhanced Dev Watch
+ * Butterflies Enhanced Dev Watch
  *
  * DX-optimized watch mode with:
  * - Instant test feedback on file change
@@ -161,7 +161,7 @@ function main() {
   const mode = args[0] || 'watch';
 
   console.log('');
-  console.log('  NullZig Dev Watch');
+  console.log('  Butterflies Dev Watch');
   console.log('  ' + '='.repeat(44));
   console.log('');
   console.log('  Watching for changes in:');

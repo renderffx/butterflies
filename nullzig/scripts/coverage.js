@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 
 /**
- * NullZig Enhanced Test Coverage Tracker
+ * Butterflies Enhanced Test Coverage Tracker
  *
  * Deep coverage analysis with:
  * - Branch coverage estimation
@@ -175,7 +175,7 @@ function runZigTestCoverage() {
 
 function main() {
   console.log('');
-  console.log('  NullZig Enhanced Test Coverage Report');
+  console.log('  Butterflies Enhanced Test Coverage Report');
   console.log('  ' + '='.repeat(60));
   console.log('');
 

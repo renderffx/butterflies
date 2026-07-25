@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 
 /**
- * NullZig Build Verify
+ * Butterflies Build Verify
  *
  * Comprehensive build verification that checks everything
  * builds correctly across all target modes.
@@ -26,7 +26,7 @@ const WASM_SIZE_LIMIT = 2 * 1024 * 1024;
 
 function main() {
   console.log('');
-  console.log('  NullZig Build Verification');
+  console.log('  Butterflies Build Verification');
   console.log('  ' + '='.repeat(50));
   console.log('');
 
@@ -49,7 +49,7 @@ function main() {
 
   console.log('');
   console.log('  WASM Binary Check:');
-  const wasmPath = path.join(ROOT, 'zig-out', 'wasm', 'nullzig-browser.wasm');
+  const wasmPath = path.join(ROOT, 'zig-out', 'wasm', 'butterflies-browser.wasm');
   if (fs.existsSync(wasmPath)) {
     const size = fs.statSync(wasmPath).size;
     const sizeKB = (size / 1024).toFixed(1);
