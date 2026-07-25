@@ -76,7 +76,7 @@ pub fn StringIntern(comptime max_strings: usize, comptime max_bytes: usize) type
                 .len = len,
             };
 
-            const insert_slot = first_empty orelse home;
+            const insert_slot = first_empty orelse return .{ .offset = 0, .len = 0 };
             self.hash_map[insert_slot] = entry_idx + 1;
             self.num_entries += 1;
             return .{ .offset = offset, .len = len };
