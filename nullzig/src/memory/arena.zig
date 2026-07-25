@@ -64,15 +64,14 @@ pub fn ArenaAllocator(comptime block_size: usize) type {
             new_block.* = .{};
             const ptr = @as([*]u8, @ptrCast(&new_block.data));
             new_block.used = len;
-            const new_idx = self.block_count;
             if (self.block_count < 64) {
                 self.blocks[self.block_count] = new_block;
+                self.current_block = self.block_count;
                 self.block_count += 1;
             } else if (self.overflow_count < 16) {
                 self.overflow_blocks[self.overflow_count] = new_block;
                 self.overflow_count += 1;
             }
-            self.current_block = new_idx;
             return ptr;
         }
 
@@ -127,6 +126,12 @@ pub fn ArenaAllocator(comptime block_size: usize) type {
             var i: u32 = 0;
             while (i < self.block_count) : (i += 1) {
                 if (self.blocks[i]) |block| {
+                    total += block.used;
+                }
+            }
+            i = 0;
+            while (i < self.overflow_count) : (i += 1) {
+                if (self.overflow_blocks[i]) |block| {
                     total += block.used;
                 }
             }
