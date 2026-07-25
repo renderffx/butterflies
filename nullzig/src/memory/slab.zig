@@ -12,6 +12,7 @@ pub fn SlabAllocator(comptime object_size: usize, comptime capacity: usize) type
         free_list: [capacity]u32 = undefined,
         free_count: u32 = 0,
         allocated: u32 = 0,
+        is_allocated: [capacity]bool = [_]bool{false} ** capacity,
 
         const Object = extern struct {
             data: [object_size]u8 align(CACHE_LINE) = undefined,
@@ -34,6 +35,7 @@ pub fn SlabAllocator(comptime object_size: usize, comptime capacity: usize) type
             self.free_count -= 1;
             const idx = self.free_list[self.free_count];
             self.allocated += 1;
+            self.is_allocated[idx] = true;
             return @ptrCast(&self.storage[idx]);
         }
 
@@ -47,6 +49,8 @@ pub fn SlabAllocator(comptime object_size: usize, comptime capacity: usize) type
             const idx: u32 = @intCast(offset / @sizeOf(Object));
             if (idx >= capacity) return;
             if (self.allocated == 0) return;
+            if (!self.is_allocated[idx]) return;
+            self.is_allocated[idx] = false;
             self.allocated -|= 1;
             self.free_list[self.free_count] = idx;
             self.free_count += 1;
@@ -67,6 +71,7 @@ pub fn SlabAllocator(comptime object_size: usize, comptime capacity: usize) type
         pub fn reset(self: *Self) void {
             self.allocated = 0;
             self.free_count = capacity;
+            @memset(&self.is_allocated, false);
             var i: u32 = 0;
             while (i < capacity) : (i += 1) {
                 self.free_list[capacity - 1 - i] = i;
@@ -77,6 +82,7 @@ pub fn SlabAllocator(comptime object_size: usize, comptime capacity: usize) type
             @setEvalBranchQuota(capacity + 200);
             self.allocated = 0;
             self.free_count = capacity;
+            @memset(&self.is_allocated, false);
             var i: u32 = 0;
             while (i < capacity) : (i += 1) {
                 self.free_list[capacity - 1 - i] = i;
